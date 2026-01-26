@@ -268,7 +268,7 @@ Resources:
           SourceCidrIp: 0.0.0.0/0
           IpProtocol: tcp
           NicType: internet
-        - PortRange: 8000/8000
+        - PortRange: 8000/8002
           Priority: 1
           SourceCidrIp: 0.0.0.0/0
           IpProtocol: tcp
@@ -311,6 +311,21 @@ Resources:
           - 0
       IoOptimized: optimized
       MaxAmount: 1
+  RunInstallCommand:
+    Type: ALIYUN::ECS::RunCommand
+    Properties:
+      InstanceIds:
+        Fn::GetAtt:
+        - InstanceGroup
+        - InstanceIds
+      Type: RunShellScript
+      Sync: true
+      Timeout: 3600
+      CommandContent: |
+        #!/bin/bash
+        cd /root/docker-kong/compose
+        docker compose up -d
+
 Outputs:
   Kong Addresses:
     Description:
